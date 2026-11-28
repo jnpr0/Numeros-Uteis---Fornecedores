@@ -15,7 +15,9 @@ header p { margin: 0; color: #d5e8df; }
 .category { margin-bottom: 25px; }
 .category h2 { font-size: 19px; color: #123b32; border-bottom: 2px solid #d5e2dc; padding-bottom: 9px; }
 .contact { background: white; padding: 15px 17px; margin: 12px 0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 2px 7px #0000000d; }
+.contact-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 .contact h3 { margin: 0; font-size: 16px; }
+.phone { color: #687570; font-size: 14px; white-space: nowrap; }
 .whatsapp { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #25D366; color: white; text-decoration: none; flex: 0 0 42px; }
 .whatsapp:hover { background: #1da851; }
 .whatsapp svg { width: 25px; height: 25px; fill: currentColor; }
@@ -48,6 +50,15 @@ const contatos = [
 const area = document.getElementById("contacts");
 const pesquisa = document.getElementById("search");
 
+function formatarTelefone(numero) {
+  const nacional = numero.startsWith("55") ? numero.slice(2) : numero;
+  const ddd = nacional.slice(0, 2);
+  const local = nacional.slice(2);
+  return local.length === 9
+    ? `(${ddd}) ${local.slice(0, 5)}-${local.slice(5)}`
+    : `(${ddd}) ${local.slice(0, 4)}-${local.slice(4)}`;
+}
+
 function mostrarContatos(filtro = "") {
   area.innerHTML = "";
   const termo = filtro.toLowerCase();
@@ -71,9 +82,16 @@ function mostrarContatos(filtro = "") {
       lista.forEach(c => {
         const card = document.createElement("div");
         card.className = "contact";
+        const info = document.createElement("div");
+        info.className = "contact-info";
         const nome = document.createElement("h3");
         nome.textContent = c.empresa;
-        card.appendChild(nome);
+        info.appendChild(nome);
+        const telefone = document.createElement("span");
+        telefone.className = "phone";
+        telefone.textContent = formatarTelefone(c.telefone);
+        info.appendChild(telefone);
+        card.appendChild(info);
 
         const link = document.createElement("a");
         link.className = "whatsapp";
